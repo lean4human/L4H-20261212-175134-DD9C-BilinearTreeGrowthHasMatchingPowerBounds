@@ -35,3 +35,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     (x\star y)_k=\sum_{i=1}^d\sum_{j=1}^d c^{(k)}_{ij}x_i y_j.
     $$
+
+## Source attribution
+
+Authors: Vuong Bui
+
+Location: Question One on page four of Growth of bilinear maps II: Bounds and orders, arXiv version four. The definitions are in Section Two on pages four and five.
+
+Vuong Bui posed Question One. Trureturing provided a Lean refutation using a two dimensional system with growth rate one and exact dyadic maxima.
+
+Previous manuscript commit: `31d149a8452dd5cb84b665f50425103e2663787e`
+
+## 中文题面
+
+对每个整数 $n\ge1$，考虑具有 $n$ 个叶子的所有有序二叉树，其中每个内部顶点恰有两个子节点，叶子可以处于不同深度。将 $s$ 放在每个叶子上，每个内部顶点按从左到右的顺序对其两个子节点的值施加 $\star$。令 $A_n$ 为所得根向量的集合，并定义最大坐标值及其指数增长率
+
+$$
+g(n)=\max\{v_k : v\in A_n,\ 1\le k\le d\},\qquad
+\lambda=\lim_{n\to\infty}g(n)^{1/n}.
+$$
+
+对每个这样的系统，是否都存在实指数 $r$ 和正实常数 $a,b$，三者均与 $n$ 无关，使得
+
+$$
+a n^r\lambda^n\le g(n)\le b n^r\lambda^n
+\qquad(n\ge 1).
+$$
