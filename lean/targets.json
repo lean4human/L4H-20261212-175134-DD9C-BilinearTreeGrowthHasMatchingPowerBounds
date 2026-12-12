@@ -19,7 +19,7 @@
           "value": "A common exponent would determine the order of the maximum coordinate up to a constant factor after removing its exponential growth. The question tests whether this description holds for every system."
         },
         "zh": {
-          "statement": "对每个整数 $n\\ge1$，考虑具有 $n$ 个叶子的所有满有序二叉树。将 $s$ 放在每个叶子上，每个内部顶点按从左到右的顺序对其两个子节点的值施加 $\\star$。令 $A_n$ 为所得根向量的集合，并定义最大坐标值及其指数增长率\n\n$$\ng(n)=\\max\\{v_k : v\\in A_n,\\ 1\\le k\\le d\\},\\qquad\n\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}.\n$$\n\n对每个这样的系统，是否都存在实指数 $r$ 和正实常数 $a,b$，三者均与 $n$ 无关，使得\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad(n\\ge 1).\n$$",
+          "statement": "对每个整数 $n\\ge1$，考虑具有 $n$ 个叶子的所有有序二叉树，其中每个内部顶点恰有两个子节点，叶子可以处于不同深度。将 $s$ 放在每个叶子上，每个内部顶点按从左到右的顺序对其两个子节点的值施加 $\\star$。令 $A_n$ 为所得根向量的集合，并定义最大坐标值及其指数增长率\n\n$$\ng(n)=\\max\\{v_k : v\\in A_n,\\ 1\\le k\\le d\\},\\qquad\n\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}.\n$$\n\n对每个这样的系统，是否都存在实指数 $r$ 和正实常数 $a,b$，三者均与 $n$ 无关，使得\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad(n\\ge 1).\n$$",
           "title": "Bui 关于双线性增长上下界共用幂指数的问题一",
           "value": "若上下界能共用一个幂指数，去掉指数增长因子后，最大坐标值的增长阶便能精确到常数因子。本题追问这种描述是否对每个系统都成立。"
         }
@@ -31,8 +31,8 @@
         "locator": "Question One on page four of Growth of bilinear maps II: Bounds and orders, arXiv version four. The definitions are in Section Two on pages four and five.",
         "path": "README.md",
         "prior_credit": "Vuong Bui posed Question One. Trureturing provided a Lean refutation using a two dimensional system with growth rate one and exact dyadic maxima.",
-        "revision": "31d149a8452dd5cb84b665f50425103e2663787e",
-        "sha256": "86b4aa64d3ea7263f7475a2fecd18659b6ae27540baf74e309eb58166e12a162"
+        "revision": "3c1f13d443995b1d0f38488187888d34167a0a7b",
+        "sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5"
       },
       "state": "preparing",
       "target_digest": "470bf0af82210e7cfd2b8973708da3917312c4aa92c5adcc9f22baed3c400871"
