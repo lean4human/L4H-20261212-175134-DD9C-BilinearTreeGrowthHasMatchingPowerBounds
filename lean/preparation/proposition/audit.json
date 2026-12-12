@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis admits dimension one and coefficients equal to zero. Positive dimension excludes an empty coordinate set.",
+      "clause": "system_hypotheses",
+      "conclusion": "The proposition requests growth data and comparison constants separately for every system satisfying these assumptions.",
+      "definitions": "A real coordinate vector is a function on Fin d, and the real tensor specifies all coordinates of the bilinear product.",
+      "dependencies": "The real numbers and the finite coordinate types suffice to state these system assumptions.",
+      "hypotheses": "The dimension is positive, each seed coordinate is strictly positive, and every coefficient is nonnegative.",
+      "nonvacuity": "The one-dimensional seed and coefficient both equal to one provide an admissible example.",
+      "quantifiers": "Every positive natural dimension and every real tensor and seed of that dimension are chosen before the growth data.",
+      "scope_and_credit": "Section Two on printed pages four and five gives Bui’s system hypotheses for Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the double sum has one term. The all-zero tensor gives zero at each internal node.",
+      "clause": "coefficient_formula",
+      "conclusion": "For each output coordinate the two finite sums give exactly the paper’s formula for the product of an ordered pair.",
+      "definitions": "The first tensor index is the output coordinate. The two input factors use the left and right vectors in that order.",
+      "dependencies": "Mathlib finite sums express the two finite coordinate sums after shifting indices from one-based to zero-based.",
+      "hypotheses": "The same real tensor applies at every node, including when some or all of its entries are zero.",
+      "nonvacuity": "The two index sets each have d elements, so this coordinate formula defines a real value at every node.",
+      "quantifiers": "The output coordinate is fixed at a node while both input indices range independently over all d coordinates.",
+      "scope_and_credit": "The product formula is in Bui’s Section Two on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single leaf evaluates to the seed. The three-leaf case includes both left-heavy and right-heavy bracketings.",
+      "clause": "ordered_tree_evaluation",
+      "conclusion": "The left child supplies the first factor and the right child the second factor in every term of the recurrence.",
+      "definitions": "The nil constructor encodes a single leaf carrying the seed. The node constructor carries ordered left and right subtrees.",
+      "dependencies": "The Unit label carries no extra data, and numLeaves counts the leaves corresponding to seed occurrences.",
+      "hypotheses": "The same seed is used at every leaf, with the bilinear tensor applied to each internal vertex.",
+      "nonvacuity": "For every positive leaf count, repeatedly joining a leaf to a tree yields at least one bracketing.",
+      "quantifiers": "The natural leaf count is positive and all full ordered binary trees of that leaf count are considered.",
+      "scope_and_credit": "Bui’s Section Two identifies the tree recurrence with the ordered combinations defining the root-value set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三个叶子的两种有序括号化均有不同深度的叶子，单叶的求值则直接取种子。",
+      "clause": "ordered_tree_evaluation_zh",
+      "conclusion": "左右子树分别输入求和中的第一与第二个向量槽，因而保留了原文中的括号次序。",
+      "definitions": "每个内部顶点有左右两棵子树，叶子对应求值基例；不同叶深的树均可参与。",
+      "dependencies": "Lean 的 Unit 标签没有求值数据，numLeaves 与论文中的种子出现次数对应。",
+      "hypotheses": "同一个严格正种子放在每片叶子处，内部顶点使用同一个非负系数的双线性运算。",
+      "nonvacuity": "逐次将单叶接到已有树上，每个正整数叶子数都可获得至少一种合法的括号化。",
+      "quantifiers": "中文逐一量化所有有指定正整数叶子数的有序二叉树，与论文对所有括号化的取值一致。",
+      "scope_and_credit": "论文第二节给出这一定义，中文冻结题面已明确内部顶点的子节点数和允许的叶深。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one leaf the set consists of the seed coordinates. Zero tensors allow the maximum to be zero at larger counts.",
+      "clause": "attained_maximum",
+      "conclusion": "The value of g is a coordinate of some eligible tree and is at least every coordinate value achieved by any eligible tree.",
+      "definitions": "The paper’s displayed maximum is expressed by IsGreatest, with membership and an upper bound for the entire set.",
+      "dependencies": "BinaryTree.numLeaves and finite coordinate indexing describe the set on which IsGreatest is required.",
+      "hypotheses": "Positive dimension supplies at least one coordinate, and a positive leaf count supplies at least one tree shape.",
+      "nonvacuity": "Each positive leaf count admits finitely many tree shapes and finitely many coordinates, giving an attained maximum.",
+      "quantifiers": "At each positive leaf count the set ranges over every tree of that count and every coordinate of its root value.",
+      "scope_and_credit": "Section Two on printed page five takes the maximum over all entries and all root vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit uses the positive tail of the natural indices, so a value assigned at index zero has no effect.",
+      "clause": "growth_rate",
+      "conclusion": "Tendsto atTop to the real neighbourhood filter specifies the limit of the maxima’s nth roots.",
+      "definitions": "The real exponent one divided by the real cast of the index expresses the nth root for positive indices.",
+      "dependencies": "The expression uses real powers and the usual topology of the real numbers.",
+      "hypotheses": "Nonnegative coefficients and strictly positive seed coordinates give nonnegative coordinates and hence nonnegative maxima.",
+      "nonvacuity": "The paper establishes existence of this limit for the stated systems and its value is unique.",
+      "quantifiers": "For each system the same maximum sequence supplies the roots for the natural-indexed limit.",
+      "scope_and_credit": "The growth rate on printed page five, with existence proved in Section Three, fixes the same rate for both bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities apply already at one leaf. A growth rate of zero remains within the question’s scope.",
+      "clause": "two_sided_common_power",
+      "conclusion": "The conjunction puts the lower product below the attained maximum and puts that maximum below the upper product, with the same exponent.",
+      "definitions": "The polynomial factor uses real exponentiation. The exponential factor is the system’s growth rate to the natural leaf count.",
+      "dependencies": "The comparison uses the same attained maximum and limit witnesses defined immediately before its existential block.",
+      "hypotheses": "The two constants are individually positive and may differ. The exponent may be any real number.",
+      "nonvacuity": "The shared exponent and positivity of the lower constant force a genuine two-sided comparison at positive growth rate.",
+      "quantifiers": "After a system is fixed, the real exponent and two positive constants are chosen once before quantifying over all positive leaf counts.",
+      "scope_and_credit": "Vuong Bui posed the universal comparison on printed page four. Theorem One permits different powers and serves as background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "叶子数从一开始，上下界在单叶时也适用。原文允许全零张量，因而容许增长率为零。",
+      "clause": "two_sided_common_power_zh",
+      "conclusion": "左侧乘积小于或等于最大坐标值，右侧乘积大于或等于它，并在两端使用同一实指数。",
+      "definitions": "叶子数的实数幂给出多项式因子，增长率的自然数幂给出两个界共用的指数增长因子。",
+      "dependencies": "两个不等式使用先前定义的同一个最大值序列和它的根极限，叶子数在 Lean 中取自然数。",
+      "hypotheses": "题面要求两个正实常数，允许分别选取，且明确实指数和两个常数都与叶子数无关。",
+      "nonvacuity": "在正增长率时，两侧非零常数对去掉指数增长后的最大坐标值都施加实际约束。",
+      "quantifiers": "先固定系统，再选择一个实指数与两个正实常数，最后对每个正整数叶子数同时要求上下界。",
+      "scope_and_credit": "此问归于 Vuong Bui 的第四版论文第四页问题一，Trureturing 的固定声明给出否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85eaf230782326eb1d721859bcf7fa50fd3f17c9d785abed0960ee15f6cb0542",
+  "repository": "lean4human/L4H-20261212-175134-DD9C-BilinearTreeGrowthHasMatchingPowerBounds",
+  "reviewer_operation": "site-review-1kywHxTCRyfzmeR7Oi-c9Xkbd9FzjdYyDrJ77_uz0ic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bui’s Question One on printed page four uses the positive-seed, nonnegative-coefficient systems introduced on printed page three and defined in Section Two. The clauses account for every legal system, all ordered bracketings at each positive leaf count, an attained coordinate maximum, the limit of its nth roots, and the two independently chosen positive constants with a shared real exponent. The frozen Chinese text includes unequal leaf depths and carries the same universal comparison.",
+  "source_digest": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5",
+  "target_id": "proposition"
+}
