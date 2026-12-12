@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge1$ be an integer and let $s\\in\\mathbb{R}^d$ have strictly positive coordinates.",
+      "id": "system_hypotheses",
+      "lean_fragment": "∀ (d : ℕ) (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ),\n    0 < d → (∀ k, 0 < s k) → (∀ k i j, 0 ≤ c k i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\star$ be the bilinear product on $\\mathbb{R}^d$ with real coefficients $c^{(k)}_{ij}\\ge 0$, given by\n\n$$\n(x\\star y)_k=\\sum_{i=1}^d\\sum_{j=1}^d c^{(k)}_{ij}x_i y_j.\n$$",
+      "id": "coefficient_formula",
+      "lean_fragment": "∑ i : Fin d, ∑ j : Fin d, c k i j * evaluate c s left i * evaluate c s right j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge1$, let $A_n$ be the set of root values obtained from all full ordered binary trees with $n$ leaves, placing $s$ at each leaf and applying $\\star$ to the left and right child values at each internal vertex.",
+      "id": "ordered_tree_evaluation",
+      "lean_fragment": "  | .nil => s\n  | .node _ left right => fun k =>\n    ∑ i : Fin d, ∑ j : Fin d, c k i j * evaluate c s left i * evaluate c s right j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $n\\ge1$，考虑具有 $n$ 个叶子的所有有序二叉树，其中每个内部顶点恰有两个子节点，叶子可以处于不同深度。将 $s$ 放在每个叶子上，每个内部顶点按从左到右的顺序对其两个子节点的值施加 $\\star$。",
+      "id": "ordered_tree_evaluation_zh",
+      "lean_fragment": "  | .nil => s\n  | .node _ left right => fun k =>\n    ∑ i : Fin d, ∑ j : Fin d, c k i j * evaluate c s left i * evaluate c s right j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g(n)=\\max\\{v_k : v\\in A_n,\\ 1\\le k\\le d\\}",
+      "id": "attained_maximum",
+      "lean_fragment": "{v | ∃ t : BinaryTree Unit, t.numLeaves = n ∧ ∃ k : Fin d, evaluate c s t k = v}\n\nprivate def AttainsMaxima {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ)\n    (g : ℕ → ℝ) : Prop :=\n  ∀ n, 0 < n → IsGreatest (coordinatesAt c s n) (g n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}",
+      "id": "growth_rate",
+      "lean_fragment": "Tendsto (fun n : ℕ => g n ^ (1 / (n : ℝ))) atTop (𝓝 rate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such system admit a real exponent $r$ and positive constants $a,b$, independent of $n$, such that\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad\\text{for all }n\\ge 1.\n$$",
+      "id": "two_sided_common_power",
+      "lean_fragment": "∃ r a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ n : ℕ, 0 < n →\n        a * (n : ℝ) ^ r * rate ^ n ≤ g n ∧ g n ≤ b * (n : ℝ) ^ r * rate ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个这样的系统，是否都存在实指数 $r$ 和正实常数 $a,b$，三者均与 $n$ 无关，使得\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad(n\\ge 1).\n$$",
+      "id": "two_sided_common_power_zh",
+      "lean_fragment": "∃ r a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ n : ℕ, 0 < n →\n        a * (n : ℝ) ^ r * rate ^ n ≤ g n ∧ g n ≤ b * (n : ℝ) ^ r * rate ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c1f13d443995b1d0f38488187888d34167a0a7b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal comparison for ordered trees with positive leaf counts, strictly positive seeds and nonnegative bilinear coefficients. It specifies an attained maximum, its growth rate and both inequalities with a common real exponent.",
+      "credit": "Vuong Bui posed Question One in Growth of bilinear maps II. Trureturing formalized its refutation using a two-dimensional system with growth rate one. At a power-of-two leaf count, the maximum equals one plus the exponent of that power.",
+      "motivation": "The paper bounds the maximum coordinate by its exponential growth multiplied by powers of the leaf count. Bui asks whether one real power always gives both bounds, so that removing the exponential factor determines the order up to constants.",
+      "statement": "For each integer $n\\ge1$, let $A_n$ be the set of root values obtained from all full ordered binary trees with $n$ leaves, placing $s$ at each leaf and applying $\\star$ to the left and right child values at each internal vertex. Define the maximum coordinate and its exponential growth rate by\n\n$$\ng(n)=\\max\\{v_k : v\\in A_n,\\ 1\\le k\\le d\\},\\qquad\n\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}.\n$$\n\nMust every such system admit a real exponent $r$ and positive constants $a,b$, independent of $n$, such that\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad\\text{for all }n\\ge 1.\n$$",
+      "title": "Bui’s Question One on a common exponent for bilinear growth bounds"
+    },
+    "zh": {
+      "contribution": "Lean 目标将全称提问写成关于正叶子数的有序二叉树的命题，包含严格正的种子、非负实系数、可达的坐标最大值及其根极限，并规定上下界共用一个实指数。",
+      "credit": "Vuong Bui 在《双线性映射的增长之二》中提出问题一。Trureturing 用增长率为一的二维系统给出 Lean 否证。叶子数为二的幂时，可达最大值等于该幂的指数加一。",
+      "motivation": "论文用指数增长与叶子数的幂的乘积来约束最大坐标值。Bui 追问上下界是否总能共用一个实指数，从而在去掉指数增长因子后将增长阶确定到常数因子。",
+      "statement": "对每个整数 $n\\ge1$，考虑具有 $n$ 个叶子的所有有序二叉树，其中每个内部顶点恰有两个子节点，叶子可以处于不同深度。将 $s$ 放在每个叶子上，每个内部顶点按从左到右的顺序对其两个子节点的值施加 $\\star$。令 $A_n$ 为所得根向量的集合，并定义最大坐标值及其指数增长率\n\n$$\ng(n)=\\max\\{v_k : v\\in A_n,\\ 1\\le k\\le d\\},\\qquad\n\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}.\n$$\n\n对每个这样的系统，是否都存在实指数 $r$ 和正实常数 $a,b$，三者均与 $n$ 无关，使得\n\n$$\na n^r\\lambda^n\\le g(n)\\le b n^r\\lambda^n\n\\qquad(n\\ge 1).\n$$",
+      "title": "Bui 关于双线性增长上下界共用幂指数的问题一"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175134-DD9C-BilinearTreeGrowthHasMatchingPowerBounds",
+  "review_scope": {
+    "boundary_cases": "One leaf gives the seed. Leaves may have different depths, including both three-leaf bracketings. A zero tensor and a zero growth rate are allowed.",
+    "correspondence": {
+      "conclusion": "Every such system is asked to have a single real exponent and two positive constants that give both inequalities at all positive leaf counts.",
+      "correspondence": "BinaryTree Unit models the ordered bracketings and the two tensor sums preserve the order. The greatest-element condition fixes the maximum and the root limit fixes the rate.",
+      "definitions": "Section Two on printed pages four and five specifies the coordinate tensor, ordered root values, their maximum coordinate and the limit of the nth roots.",
+      "hypotheses": "The dimension is positive, the real seed has strictly positive entries, and the real bilinear coefficients are nonnegative.",
+      "reviewer": "site-review-1kywHxTCRyfzmeR7Oi-c9Xkbd9FzjdYyDrJ77_uz0ic",
+      "scope": "The finite-dimensional real systems in Bui’s Question One are quantified in full. Each system may have its own exponent and its own constants.",
+      "source_statement": "Vuong Bui asks in Question One on printed page four whether the same power always works in both bounds for the bilinear system considered in the paper."
+    },
+    "dependencies": "The manuscript uses Bui’s conventions on printed page three and the definitions on printed pages four and five. The target uses Mathlib for ordered binary trees, finite sums, greatest elements, real powers and limits.",
+    "domains": "Dimensions and leaf counts are positive natural numbers in the mathematical assertions. Coordinates range over the finite real vector space, and the exponent and constants are real.",
+    "nonvacuity": "For a positive leaf count there are bracketings and finitely many coordinate values, so a maximum is attained. Bui’s limit exists under the stated sign restrictions. Both positive constants must work over the whole positive count domain.",
+    "preparer": "site-publication-3c1f13d443995b1d0f38488187888d34167a0a7b",
+    "reviewer": "site-review-1kywHxTCRyfzmeR7Oi-c9Xkbd9FzjdYyDrJ77_uz0ic",
+    "source_sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5",
+    "target_digest": "470bf0af82210e7cfd2b8973708da3917312c4aa92c5adcc9f22baed3c400871"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vuong Bui"
+    ],
+    "locator": "Question One on page four of Growth of bilinear maps II: Bounds and orders, arXiv version four. The definitions are in Section Two on pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Vuong Bui posed Question One. Trureturing provided a Lean refutation using a two dimensional system with growth rate one and exact dyadic maxima.",
+    "revision": "3c1f13d443995b1d0f38488187888d34167a0a7b",
+    "sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5"
+  },
+  "source_digest": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5",
+  "sources": {
+    "README.md": {
+      "sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Set Topology\nopen scoped BigOperators\n\nprivate noncomputable def evaluate {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ) :\n    BinaryTree Unit → Fin d → ℝ\n  | .nil => s\n  | .node _ left right => fun k =>\n    ∑ i : Fin d, ∑ j : Fin d, c k i j * evaluate c s left i * evaluate c s right j\n\n/-- All coordinates obtained on all bracketings of exactly `n` copies of the seed. -/\nprivate def coordinatesAt {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ)\n    (s : Fin d → ℝ) (n : ℕ) : Set ℝ :=\n  {v | ∃ t : BinaryTree Unit, t.numLeaves = n ∧ ∃ k : Fin d, evaluate c s t k = v}\n\nprivate def AttainsMaxima {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ)\n    (g : ℕ → ℝ) : Prop :=\n  ∀ n, 0 < n → IsGreatest (coordinatesAt c s n) (g n)\n\n/-- The universal comparison in Bui's Question 1, on positive leaf counts. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ),\n    0 < d → (∀ k, 0 < s k) → (∀ k i j, 0 ≤ c k i j) →\n    ∃ (g : ℕ → ℝ) (rate : ℝ), AttainsMaxima c s g ∧\n      Tendsto (fun n : ℕ => g n ^ (1 / (n : ℝ))) atTop (𝓝 rate) ∧\n      ∃ r a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ n : ℕ, 0 < n →\n        a * (n : ℝ) ^ r * rate ^ n ≤ g n ∧ g n ≤ b * (n : ℝ) ^ r * rate ^ n\n",
+    "state": "preparing",
+    "target_digest": "470bf0af82210e7cfd2b8973708da3917312c4aa92c5adcc9f22baed3c400871"
+  },
+  "target_id": "proposition"
+}

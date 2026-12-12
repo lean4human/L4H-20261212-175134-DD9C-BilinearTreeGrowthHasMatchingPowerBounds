@@ -24,6 +24,30 @@
           "value": "若上下界能共用一个幂指数，去掉指数增长因子后，最大坐标值的增长阶便能精确到常数因子。本题追问这种描述是否对每个系统都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "One leaf gives the seed. Leaves may have different depths, including both three-leaf bracketings. A zero tensor and a zero growth rate are allowed.",
+        "correspondence": {
+          "conclusion": "Every such system is asked to have a single real exponent and two positive constants that give both inequalities at all positive leaf counts.",
+          "correspondence": "BinaryTree Unit models the ordered bracketings and the two tensor sums preserve the order. The greatest-element condition fixes the maximum and the root limit fixes the rate.",
+          "definitions": "Section Two on printed pages four and five specifies the coordinate tensor, ordered root values, their maximum coordinate and the limit of the nth roots.",
+          "hypotheses": "The dimension is positive, the real seed has strictly positive entries, and the real bilinear coefficients are nonnegative.",
+          "reviewer": "site-review-1kywHxTCRyfzmeR7Oi-c9Xkbd9FzjdYyDrJ77_uz0ic",
+          "scope": "The finite-dimensional real systems in Bui’s Question One are quantified in full. Each system may have its own exponent and its own constants.",
+          "source_statement": "Vuong Bui asks in Question One on printed page four whether the same power always works in both bounds for the bilinear system considered in the paper."
+        },
+        "dependencies": "The manuscript uses Bui’s conventions on printed page three and the definitions on printed pages four and five. The target uses Mathlib for ordered binary trees, finite sums, greatest elements, real powers and limits.",
+        "domains": "Dimensions and leaf counts are positive natural numbers in the mathematical assertions. Coordinates range over the finite real vector space, and the exponent and constants are real.",
+        "evidence": {
+          "audit_sha256": "08f386c127e87b3510c1e4b02c089650380496c9b3559a74333c8e96ebc0a6bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85eaf230782326eb1d721859bcf7fa50fd3f17c9d785abed0960ee15f6cb0542"
+        },
+        "nonvacuity": "For a positive leaf count there are bracketings and finitely many coordinate values, so a maximum is attained. Bui’s limit exists under the stated sign restrictions. Both positive constants must work over the whole positive count domain.",
+        "preparer": "site-publication-3c1f13d443995b1d0f38488187888d34167a0a7b",
+        "reviewer": "site-review-1kywHxTCRyfzmeR7Oi-c9Xkbd9FzjdYyDrJ77_uz0ic",
+        "source_sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5",
+        "target_digest": "470bf0af82210e7cfd2b8973708da3917312c4aa92c5adcc9f22baed3c400871"
+      },
       "source": {
         "authors": [
           "Vuong Bui"
@@ -34,7 +58,7 @@
         "revision": "3c1f13d443995b1d0f38488187888d34167a0a7b",
         "sha256": "82f00df965a3ff4a916ecd88d1d8e281184f014816f46d101196ba5ccdeefee5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "470bf0af82210e7cfd2b8973708da3917312c4aa92c5adcc9f22baed3c400871"
     }
   }
